@@ -1,0 +1,19 @@
+# 在 Magpie 中让 magpie-gemini-web 提供 gemini-web
+magpie plugin use magpie-gemini-web@latest gemini-web
+
+# 插件选项：代理按自己的环境改；quickSignIn 跳过登录前的代理/账号索引询问
+magpie plugin options magpie-gemini-web '{"proxy":"http://127.0.0.1:7897","quickSignIn":true}'
+
+# 登录 Gemini Web：选择「一键配置本地 Gemini Web（推荐）」，粘贴含 OSID 的 cookie
+magpie plugin login gemini-web
+
+# 只暴露可对等的模型（免费号请去掉 gemini-4-neon）
+magpie provider models gemini-web +gemini-4-helium +gemini-4-hydrogen +gemini-3.6-flash +gemini-4-neon
+
+# Helium / Hydrogen / 3.6 Flash 关闭思考档（免费号请求 -thinking 会被降级成 3.5 Flash-Lite）
+magpie model efforts gemini-web/gemini-4-helium off
+magpie model efforts gemini-web/gemini-4-hydrogen off
+magpie model efforts gemini-web/gemini-3.6-flash off
+
+# Neon 保留 low/high（high 会映射到 gemini-4-neon-thinking；免费号可能被降级/限额）
+magpie model efforts gemini-web/gemini-4-neon --reset
